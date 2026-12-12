@@ -767,7 +767,7 @@
           placeholder="Send a message... (drop or ⌘V a screenshot)"
           on:keydown={(e) => e.key === "Enter" && !e.shiftKey && sendMessage()}
           on:paste={handlePaste}
-        />
+        ></textarea>
         <!-- Icon-only, so it carries an aria-label and a title: the arrow
              alone says nothing to a screen reader, and the previous "Send"
              text was doing that job implicitly. -->
