@@ -44,23 +44,25 @@
   {:else}
     <div class="session-list">
       {#each sortedSessions as session (session.id)}
-        <button
-          class="session-card"
-          class:active={session.id === $activeSessionId}
-          on:click={() => selectSession(session.id)}
-        >
-          <div class="session-main">
-            <div class="session-title">{session.title}</div>
-            <div class="session-preview">{preview(session)}</div>
-          </div>
-          <div class="session-meta">
-            <span class="session-provider">{providerName(session.provider)}</span>
-            <span class="session-time">{formatTimestamp(session.updatedAt)}</span>
-            <button class="delete-btn" on:click={(e) => handleDelete(e, session.id)} title="Delete session">
-              ✕
-            </button>
-          </div>
-        </button>
+        <div class="session-card" class:active={session.id === $activeSessionId}>
+          <button
+            type="button"
+            class="session-select"
+            on:click={() => selectSession(session.id)}
+          >
+            <div class="session-main">
+              <div class="session-title">{session.title}</div>
+              <div class="session-preview">{preview(session)}</div>
+            </div>
+            <div class="session-meta">
+              <span class="session-provider">{providerName(session.provider)}</span>
+              <span class="session-time">{formatTimestamp(session.updatedAt)}</span>
+            </div>
+          </button>
+          <button type="button" class="delete-btn" on:click={(e) => handleDelete(e, session.id)} title="Delete session">
+            ✕
+          </button>
+        </div>
       {/each}
     </div>
   {/if}
@@ -105,15 +107,29 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 1rem;
+    gap: 0.75rem;
     width: 100%;
     padding: 1rem 1.25rem;
     background: var(--bg-surface);
     border: 1px solid var(--border-color);
     border-radius: 10px;
+    transition: background 0.15s, border-color 0.15s;
+  }
+
+  .session-select {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0;
+    background: none;
+    border: none;
+    color: inherit;
+    font: inherit;
     cursor: pointer;
     text-align: left;
-    transition: background 0.15s, border-color 0.15s;
   }
 
   .session-card:hover {
